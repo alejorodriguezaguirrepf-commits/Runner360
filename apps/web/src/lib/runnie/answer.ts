@@ -223,7 +223,7 @@ const INTENTS: Intent[] = [
     patterns: [[/\btest\b|\bcalculadora\b|\btest ?\/ ?%/, 4]],
     reply: (c) => {
       const mine = c.plan?.test ? `Tu test vigente: ${c.plan.test}.` : "Todavía no tenés un test de las últimas 8 semanas.";
-      return `En /calculadora (Test/%) cargás tu test: la distancia y el tiempo que hiciste. La app calcula sola los parciales del 50 % al 100 % en 100, 150, 200, 300, 400, 500, 600, 700, 800, 1000, 1500, 2000, 3000 y 5000 m, y podés agregar otra distancia. El 100 % es el ritmo de tu test; el porcentaje es sobre la velocidad.\n\nEl plan usa el test para mostrarte el tiempo de cada trabajo mientras tenga menos de 8 semanas; después cargá uno nuevo. ${mine}`;
+      return `En /calculadora (Test/%) cargás tu test: la distancia y el tiempo que hiciste. La app calcula sola los parciales del 50 % al 100 % en 100, 150, 200, 300, 400, 500, 600, 700, 800, 1000, 1500, 2000, 3000 y 5000 m, y podés agregar otra distancia. El 100 % es el ritmo de tu test; el porcentaje es sobre la velocidad.\n\nEl plan usa el test para mostrarte el tiempo de cada trabajo mientras tenga menos de 8 semanas; después cargá uno nuevo. ${mine}\n\nPara todas las distancias, el test de referencia es de 5 km a la máxima intensidad que puedas sostener, descansado y en una semana de descarga (si recién empezás con un plan principiante, primero hacé los controles suaves del plan). En /calculadora, al pie, está la guía completa: qué test hacer según tu distancia, cuándo y cómo.`;
     },
   },
   {

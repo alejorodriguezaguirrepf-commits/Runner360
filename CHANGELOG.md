@@ -1,5 +1,11 @@
 # Cambios
 
+## 2026-11-30 — Guía del test: cuál, cuándo y cómo
+
+- En **Test/%**, al pie (y con un acceso arriba): «¿Qué test hacer, cuándo y cómo?». Explica por qué el test de referencia es de 5 km a la máxima intensidad sostenible para todas las distancias (el 100 % de los planes), qué hacer según la distancia que se entrena (5 km principiante con controles suaves; 5 km intermedio, 10, 21 y 42 km con test de 5 km), cuándo conviene y cuándo no, y los pasos para hacerlo y cargarlo. Con las fuentes de los planes.
+- Personalizada: el estado del test cargado (hasta cuándo vale) y en qué semanas del plan de la persona está el test o el control.
+- En los días de test del plan, un acceso «Cómo hacer el test y cargarlo». Runnie también lo explica.
+
 ## 2026-11-23 — Pagar la suscripción desde el correo
 
 - La invitación semanal («SUSCRIPCIÓN A RUNNER 360») muestra primero los dos planes con su precio (mensual $ 25.000 y anual $ 250.000, con el ahorro) y un botón de pago para cada uno; después, el mensaje de siempre, y al final, en letra chica, «¿Preferís entrar a la app? Iniciá sesión».

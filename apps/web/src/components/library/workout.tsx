@@ -132,6 +132,13 @@ export function WorkoutDay({
             )
           ) : null}
           {tips && day.technical_notes ? <p className="mt-3 text-sm text-muted">💡 {day.technical_notes}</p> : null}
+          {day.code === "CTRL" ? (
+            <p className="mt-3 text-sm">
+              <Link href="/calculadora#guia-test" className="inline-flex min-h-11 items-center font-semibold text-primary-ink underline">
+                Cómo hacer el test y cargarlo →
+              </Link>
+            </p>
+          ) : null}
           {footer}
         </div>
       </details>
