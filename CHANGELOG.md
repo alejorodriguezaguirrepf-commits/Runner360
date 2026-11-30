@@ -1,5 +1,11 @@
 # Cambios
 
+## 2026-11-30 — Pago desde el correo: link directo a Mercado Pago
+
+- El botón de pago del correo ya no depende de un formulario ni de una acción del navegador (en algunos programas de correo no se ejecutaba): la página del link pasa sola a Mercado Pago y su botón es un link común a `/pagar/[código]/ir`, que arma el pago y redirige.
+- Antes de mandar a pagar se revisa si la cuenta ya tiene acceso pago o si el link no es válido, y se explica claro (antes quedaba un aviso chico en rojo). Si Mercado Pago no responde, se ofrece probar de nuevo.
+- Pruebas del link de pago.
+
 ## 2026-11-30 — Guía del test: cuál, cuándo y cómo
 
 - En **Test/%**, al pie (y con un acceso arriba): «¿Qué test hacer, cuándo y cómo?». Explica por qué el test de referencia es de 5 km a la máxima intensidad sostenible para todas las distancias (el 100 % de los planes), qué hacer según la distancia que se entrena (5 km principiante con controles suaves; 5 km intermedio, 10, 21 y 42 km con test de 5 km), cuándo conviene y cuándo no, y los pasos para hacerlo y cargarlo. Con las fuentes de los planes.
