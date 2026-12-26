@@ -1,5 +1,9 @@
 # Cambios
 
+## 2026-12-26 — Bio: magíster en Entrenamiento y Gestión Deportiva
+
+- «¿Quién diseña los planes?» (portada, junto al retrato, y Runnie) suma «magíster en Entrenamiento y Gestión Deportiva». También la invitación semanal que menciona quién diseña los planes.
+
 ## 2026-12-26 — Contacto por Instagram
 
 - En el pie de página, **Contacto** muestra la cuenta de Instagram **@runner360.ar** (con su ícono, se abre en otra pestaña) en lugar de «Canal de contacto en configuración». Si se carga un correo de contacto, aparece debajo.

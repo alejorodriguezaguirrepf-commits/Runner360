@@ -23,7 +23,7 @@ describe("preguntas frecuentes", () => {
   it("textos aprobados", () => {
     const byId = Object.fromEntries(items.map((i) => [i.id, i.answer]));
     expect(byId["quien-disena"]).toBe(
-      "Los planes los diseña Alejo Rodríguez Aguirre, licenciado en Ciencias del Entrenamiento, ex atleta de maratón y actual entrenador físico de atletas.",
+      "Los planes los diseña Alejo Rodríguez Aguirre, licenciado en Ciencias del Entrenamiento, magíster en Entrenamiento y Gestión Deportiva, ex atleta de maratón y actual entrenador físico de atletas.",
     );
     expect(byId["reemplaza-entrenador"]).toBe(
       "No, no lo reemplaza. Pero te da las herramientas necesarias para llevar adelante un plan de entrenamiento serio si entrenás solo o sos autodidacta.",

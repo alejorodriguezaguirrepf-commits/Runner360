@@ -58,7 +58,7 @@ const INVITES: Variant[] = [
     title: "¿Y si esta semana es la semana?",
     body: [
       "Las mejores marcas no aparecen de casualidad: se construyen de a poco, con constancia y un plan pensado para vos.",
-      "Suscribite a RUNNER 360 y entrená con planes diseñados por un licenciado en Ciencias del Entrenamiento.",
+      "Suscribite a RUNNER 360 y entrená con planes diseñados por un licenciado en Ciencias del Entrenamiento y magíster en Entrenamiento y Gestión Deportiva.",
     ],
     cta: "Suscribirme",
   },

@@ -12,7 +12,7 @@ export const faq = {
       order: 1,
       question: "¿Quién diseña los planes?",
       answer:
-        "Los planes los diseña Alejo Rodríguez Aguirre, licenciado en Ciencias del Entrenamiento, ex atleta de maratón y actual entrenador físico de atletas.",
+        "Los planes los diseña Alejo Rodríguez Aguirre, licenciado en Ciencias del Entrenamiento, magíster en Entrenamiento y Gestión Deportiva, ex atleta de maratón y actual entrenador físico de atletas.",
     },
     {
       id: "experiencia-previa",
