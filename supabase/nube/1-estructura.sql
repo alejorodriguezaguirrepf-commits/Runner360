@@ -3537,6 +3537,29 @@ revoke execute on function public.email_campaign_candidates() from public, anon,
 grant execute on function public.email_campaign_candidates() to service_role;
 
 
+-- ===== supabase/migrations/20261226000100_email_bounces.sql =====
+-- Rebotes: cuando un correo rebota (la dirección no existe) o la persona lo marca como spam, Resend avisa
+-- y la app deja de mandarle los correos de motivación (invitación, aliento y cumpleaños) a esa dirección.
+-- Es lo mismo que darse de baja: la cuenta sigue igual y se puede volver a activar desde Perfil.
+-- Solo agrega una función: no toca datos.
+create or replace function public.email_suppress(p_email text)
+returns boolean
+language sql
+security definer
+set search_path = ''
+as $$
+  with u as (
+    update public.email_preferences ep set motivational = false
+    from auth.users au
+    where au.id = ep.user_id and lower(au.email) = lower(trim(p_email)) and ep.motivational
+    returning ep.user_id
+  )
+  select exists (select 1 from u);
+$$;
+revoke execute on function public.email_suppress(text) from public, anon, authenticated;
+grant execute on function public.email_suppress(text) to service_role;
+
+
 -- ===== supabase/seed/10_products.sql =====
 -- Catálogo inicial de productos y precios (configuración, no datos de usuarios).
 -- Los precios se administran desde /admin/productos; estos valores son solo el punto de partida.
@@ -3648,6 +3671,7 @@ insert into runner360_meta.schema_migrations (version) values
   ('20261114000300'),
   ('20261120000100'),
   ('20261123000100'),
+  ('20261226000100'),
   ('seed:10_products.sql'),
   ('seed:30_educational_content.sql')
 on conflict do nothing;

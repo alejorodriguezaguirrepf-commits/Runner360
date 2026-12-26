@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-26 — Contacto directo a Instagram y freno automático a los rebotes
+
+- En el pie de página, tocar **Contacto** lleva directo a la cuenta de Instagram @runner360.ar.
+- **Rebotes**: si un correo rebota (la dirección no existe) o lo marcan como spam, Resend avisa a `/api/webhooks/resend` (firma verificada) y la app deja de mandarle los correos de motivación a esa dirección, igual que una baja (se puede reactivar desde Perfil). Un rebote temporal no cuenta. Migración 20261226000100 (`email_suppress`), aplicada en producción. Las 2 direcciones que rebotaban quedaron frenadas.
+
 ## 2026-12-26 — Bio: magíster en Entrenamiento y Gestión Deportiva
 
 - «¿Quién diseña los planes?» (portada, junto al retrato, y Runnie) suma «magíster en Entrenamiento y Gestión Deportiva». También la invitación semanal que menciona quién diseña los planes.

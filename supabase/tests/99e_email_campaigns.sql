@@ -54,4 +54,16 @@ set role service_role;
 select pg_temp.check((select count(*) from public.email_campaign_candidates() where email = 'mail-dos@test.local') = 0, 'dado de baja: no recibe');
 reset role;
 
+-- Rebote o spam: se deja de escribir a esa dirección (solo el servidor).
+set role authenticated;
+set request.jwt.claim.sub = 'ae400000-0000-4000-8000-0000000000a4';
+select pg_temp.expect_error($$select public.email_suppress('mail-uno@test.local')$$, 'usuario: no frena correos');
+reset role;
+set role service_role;
+select pg_temp.check(public.email_suppress('MAIL-UNO@test.local'), 'rebote: se frena (sin importar mayúsculas)');
+select pg_temp.check(not public.email_suppress('mail-uno@test.local'), 'rebote repetido: no cambia nada');
+select pg_temp.check(not exists (select 1 from public.email_campaign_candidates() where email = 'mail-uno@test.local'), 'rebote: ya no es destinatario');
+select pg_temp.check(not public.email_suppress('no-existe@test.local'), 'dirección desconocida: nada');
+reset role;
+
 rollback;
