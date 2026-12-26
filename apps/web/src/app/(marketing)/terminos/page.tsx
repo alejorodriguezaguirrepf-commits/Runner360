@@ -35,7 +35,7 @@ export default function TermsPage() {
         entonces no se realizan cargos a través de la plataforma.
       </p>
       <h2>Contacto</h2>
-      <p>Para consultas sobre estos términos, utilizá el canal de contacto publicado en el sitio.</p>
+      <p>Para consultas sobre estos términos, escribinos por Instagram a @runner360.ar (instagram.com/runner360.ar).</p>
     </LegalDoc>
   );
 }

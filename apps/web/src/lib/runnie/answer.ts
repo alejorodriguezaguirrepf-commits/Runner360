@@ -431,6 +431,12 @@ const INTENTS: Intent[] = [
       "Tocá el micrófono al lado de Enviar y decí tu pregunta: mientras hablás aparece el texto y, cuando terminás, me la manda sola. La primera vez el navegador te pide permiso para usar el micrófono. Si querés que te lea las respuestas en voz alta, tocá el parlante de arriba. Si el micrófono no aparece, tu navegador no tiene dictado por voz: probá con Chrome o Safari actualizados.",
   },
   {
+    id: "contacto",
+    patterns: [[/\bcontact|\bsoporte\b|\bhablar con (alguien|una persona)|\binstagram\b|\bredes sociales|\bescribirles\b|\bcomunicarme/, 5]],
+    reply: () =>
+      "Podés escribirnos por Instagram a @runner360.ar (instagram.com/runner360.ar). Ahí también vas a encontrar novedades y consejos para entrenar.",
+  },
+  {
     id: "quien",
     patterns: [[/\bquien sos|\bque sos\b|\bsos (un |una )?(robot|ia|bot|persona|humano)|\binteligencia artificial|\bcomo funcionas|\bcomo te llamas/, 5]],
     reply: () =>
@@ -515,7 +521,7 @@ export function answer(question: string, c: RunnieContext): string {
   const article = articleFor(question, c.articles);
   const more = article ? `\n\nEn Aprender hay una nota que te puede servir: «${article.title}» /aprender/${article.slug}` : "";
   if (top.score < MIN_SCORE) {
-    return `No estoy seguro de haber entendido.${article ? "" : " Puedo ayudarte con:"}${article ? more : `\n\n${bullets(TOPICS)}`}\n\nSi es otra cosa, escribinos al correo de contacto que está al pie de runner360.ar.`;
+    return `No estoy seguro de haber entendido.${article ? "" : " Puedo ayudarte con:"}${article ? more : `\n\n${bullets(TOPICS)}`}\n\nSi es otra cosa, escribinos por Instagram a @runner360.ar.`;
   }
   // Ante una señal de salud, primero el aviso; si además preguntó otra cosa, se responde después.
   if (top.id === "salud") {

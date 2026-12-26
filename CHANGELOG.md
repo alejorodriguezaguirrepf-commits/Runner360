@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-26 — Contacto por Instagram
+
+- En el pie de página, **Contacto** muestra la cuenta de Instagram **@runner360.ar** (con su ícono, se abre en otra pestaña) en lugar de «Canal de contacto en configuración». Si se carga un correo de contacto, aparece debajo.
+- Términos y condiciones y Runnie mandan a contacto por Instagram; Runnie responde «¿cómo los contacto?».
+
 ## 2026-11-30 — Pago desde el correo: link directo a Mercado Pago
 
 - El botón de pago del correo ya no depende de un formulario ni de una acción del navegador (en algunos programas de correo no se ejecutaba): la página del link pasa sola a Mercado Pago y su botón es un link común a `/pagar/[código]/ir`, que arma el pago y redirige.

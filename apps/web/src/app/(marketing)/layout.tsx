@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Logo } from "@/components/ui/icons";
+import { IconInstagram, Logo } from "@/components/ui/icons";
 import { ButtonLink } from "@/components/ui/primitives";
 import { publicEnv } from "@/lib/env";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/contact";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -50,11 +51,19 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
           </div>
           <div className="space-y-2 text-sm">
             <p className="font-semibold text-nav-ink">Contacto</p>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram de RUNNER 360: @${INSTAGRAM_HANDLE} (se abre en otra pestaña)`}
+              className="inline-flex min-h-11 items-center gap-2 hover:text-nav-ink"
+            >
+              <IconInstagram width={20} height={20} />
+              <span>@{INSTAGRAM_HANDLE}</span>
+            </a>
             {publicEnv.supportEmail ? (
-              <a href={`mailto:${publicEnv.supportEmail}`} className="hover:text-nav-ink">{publicEnv.supportEmail}</a>
-            ) : (
-              <p className="text-nav-muted">Canal de contacto en configuración.</p>
-            )}
+              <a href={`mailto:${publicEnv.supportEmail}`} className="block hover:text-nav-ink">{publicEnv.supportEmail}</a>
+            ) : null}
           </div>
         </div>
         <div className="border-t border-white/10 py-4 text-center text-xs text-nav-muted">

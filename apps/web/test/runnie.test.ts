@@ -62,6 +62,7 @@ describe("Runnie: entiende de qué se trata la pregunta", () => {
     ["Me quedé sin semanas liberadas", "plan"],
     ["¿Tengo que estirar?", "calentar"],
     ["¿Puedo hablarte con el micrófono?", "voz"],
+    ["¿Cómo me contacto con ustedes?", "contacto"],
   ])("«%s» → %s", (q, id) => {
     expect(top(q)).toBe(id);
   });
