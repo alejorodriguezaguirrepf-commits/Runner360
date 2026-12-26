@@ -50,7 +50,9 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
             </ul>
           </div>
           <div className="space-y-2 text-sm">
-            <p className="font-semibold text-nav-ink">Contacto</p>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="block font-semibold text-nav-ink hover:underline">
+              Contacto
+            </a>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
