@@ -150,7 +150,7 @@ export default async function AdminHome() {
             <h2 id="ingresos" className="text-xl font-extrabold">Ingresos</h2>
             {d.payments_count === 0 ? (
               <Alert tone="info" title="Todavía no hay cobros registrados">
-                Los cobros se guardan cuando Mercado Pago avisa cada débito a la app. Para que lleguen faltan: las credenciales de Mercado Pago en
+                Los cobros se guardan cuando Mercado Pago avisa cada débito a la app, y todas las mañanas un control revisa con Mercado Pago los de cada suscripción por si algún aviso se perdió. Para que funcionen faltan: las credenciales de Mercado Pago en
                 Vercel (MP_ACCESS_TOKEN, MP_WEBHOOK_SECRET y MP_ENV) y cargar en Mercado Pago (Tus integraciones → Webhooks) la dirección
                 https://runner360.ar/api/webhooks/mercadopago con los eventos de suscripciones y de pagos de suscripciones.
                 Avisos recibidos hasta ahora: {d.payment_events_count}.

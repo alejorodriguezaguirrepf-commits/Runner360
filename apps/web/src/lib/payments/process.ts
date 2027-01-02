@@ -250,3 +250,58 @@ async function recordPayment(admin: SupabaseClient, provider: string, subscripti
   );
   if (error) throw new Error(error.message);
 }
+
+/**
+ * Cobros que el control diario tiene que aplicar: los que la app no tiene registrados, o que cambiaron
+ * de estado (p. ej. pendiente → aprobado). Pura: se prueba en test/payments-sync.test.ts.
+ */
+export function paymentsToApply(payments: NormalizedPayment[], recorded: Map<string, string>): NormalizedPayment[] {
+  return payments.filter((p) => recorded.get(p.providerPaymentId) !== p.status);
+}
+
+export type SyncResult = { checked: number; newPayments: number; updated: number; errors: number };
+
+/**
+ * Control diario (respaldo de los webhooks): para cada suscripción mensual que puede estar cobrando, le
+ * pregunta al proveedor su estado y sus cobros, registra los que falten (del más viejo al más nuevo) y
+ * actualiza estado y período. Idempotente: si los webhooks ya llegaron, no cambia nada.
+ */
+export async function syncSubscriptions(admin: SupabaseClient, provider: PaymentProvider, now = new Date(), limit = 40): Promise<SyncResult> {
+  const result: SyncResult = { checked: 0, newPayments: 0, updated: 0, errors: 0 };
+  if (!provider.snapshot || !provider.isConfigured()) return result;
+  const recent = new Date(now.getTime() - 7 * 86_400_000).toISOString();
+  const { data, error } = await admin
+    .from("subscriptions")
+    .select("id, provider_subscription_id, status, created_at")
+    .eq("provider", provider.id)
+    .not("provider_subscription_id", "is", null)
+    .not("provider_subscription_id", "like", "payment:%")
+    .or(`status.in.(active,past_due,trialing),and(status.eq.pending,created_at.gt.${recent})`)
+    .order("created_at", { ascending: true })
+    .limit(limit);
+  if (error) {
+    logError(`sync:${provider.id}:list`, { code: error.code });
+    return { ...result, errors: 1 };
+  }
+  for (const sub of (data ?? []) as { id: string; provider_subscription_id: string }[]) {
+    result.checked++;
+    try {
+      const snap = await provider.snapshot(sub.provider_subscription_id);
+      if (!snap) continue;
+      const { data: rows } = await admin.from("subscription_payments").select("provider_payment_id, status").eq("subscription_id", sub.id);
+      const recorded = new Map(((rows ?? []) as { provider_payment_id: string; status: string }[]).map((r) => [r.provider_payment_id, r.status]));
+      const missing = paymentsToApply(snap.payments, recorded);
+      for (const payment of missing) {
+        await applyEvent(admin, provider.id, { ...snap.status, providerEventId: `sync:${sub.provider_subscription_id}:${payment.providerPaymentId}`, payment });
+        if (recorded.has(payment.providerPaymentId)) result.updated++;
+        else result.newPayments++;
+      }
+      // Al final, estado y próxima fecha de cobro tal como están hoy en el proveedor.
+      await applyEvent(admin, provider.id, { ...snap.status, payment: null });
+    } catch (e) {
+      result.errors++;
+      logError(`sync:${provider.id}`, e);
+    }
+  }
+  return result;
+}

@@ -63,6 +63,11 @@ export interface PaymentProvider {
    * vuelta). Opcional: permite activar el acceso sin esperar el webhook.
    */
   eventFromReturn?(params: URLSearchParams): Promise<NormalizedSubscriptionEvent | null>;
+  /**
+   * Estado actual de una suscripción en el proveedor y todos sus cobros (del más viejo al más nuevo),
+   * para el control diario. Opcional: respaldo por si se pierde algún webhook.
+   */
+  snapshot?(providerSubscriptionId: string): Promise<{ status: NormalizedSubscriptionEvent; payments: NormalizedPayment[] } | null>;
 }
 
 export class ProviderNotConfiguredError extends Error {

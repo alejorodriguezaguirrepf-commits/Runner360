@@ -177,13 +177,18 @@ async function paymentEvent(base: NormalizedSubscriptionEvent, id: string): Prom
   return { ...base, prepaid: true, providerSubscriptionId: `payment:${id}`, userId: ref.userId, productCode: ref.productCode, status, payment };
 }
 
+/** Todos los débitos de una suscripción, del más viejo al más nuevo (lanza si falla la consulta). */
+async function authorizedPayments(preapprovalId: string): Promise<NormalizedPayment[]> {
+  const res = await mpFetch(`/authorized_payments/search?preapproval_id=${encodeURIComponent(preapprovalId)}`);
+  const results = (Array.isArray(res.results) ? res.results : []) as Record<string, unknown>[];
+  const payments = results.map((ap) => mapMercadoPagoPayment(ap)).filter((p): p is NormalizedPayment => p !== null);
+  return payments.sort((a, b) => Date.parse(a.paidAt) - Date.parse(b.paidAt));
+}
+
 /** Último débito de una suscripción (el primero se cobra al darla de alta). null si no hay o si falla la consulta. */
 async function latestAuthorizedPayment(preapprovalId: string): Promise<NormalizedPayment | null> {
   try {
-    const res = await mpFetch(`/authorized_payments/search?preapproval_id=${encodeURIComponent(preapprovalId)}`);
-    const results = (Array.isArray(res.results) ? res.results : []) as Record<string, unknown>[];
-    const payments = results.map((ap) => mapMercadoPagoPayment(ap)).filter((p): p is NormalizedPayment => p !== null);
-    return payments.sort((a, b) => Date.parse(b.paidAt) - Date.parse(a.paidAt))[0] ?? null;
+    return (await authorizedPayments(preapprovalId)).at(-1) ?? null;
   } catch {
     return null;
   }
@@ -309,6 +314,13 @@ export const mercadoPagoProvider: PaymentProvider = {
     if (preapprovalId) return { ...(await preapprovalEvent(base, preapprovalId)), payment: await latestAuthorizedPayment(preapprovalId) };
     if (paymentId) return paymentEvent(base, paymentId);
     return null;
+  },
+
+  async snapshot(id) {
+    if (!this.isConfigured() || id.startsWith("payment:")) return null;
+    const base: NormalizedSubscriptionEvent = { providerEventId: `sync:${id}`, eventType: "daily_sync", providerSubscriptionId: null, userId: null, productCode: null, status: null, currentPeriodStart: null, currentPeriodEnd: null, cancelAtPeriodEnd: null };
+    const [status, payments] = await Promise.all([preapprovalEvent(base, id), authorizedPayments(id)]);
+    return { status, payments };
   },
 
   async cancelAtPeriodEnd(id) {

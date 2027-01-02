@@ -1,5 +1,10 @@
 # Cambios
 
+## 2027-01-02 — Control diario de cobros con Mercado Pago
+
+- La tarea de cada mañana, antes de cortar accesos por gracia vencida, le pregunta a Mercado Pago el estado y todos los cobros de cada suscripción mensual que puede estar cobrando, registra los que no llegaron por aviso (del más viejo al más nuevo, con sus notificaciones sin duplicar) y actualiza estado y próxima fecha de cobro. Así, si se pierde un aviso, quien pagó no se queda sin acceso. Idempotente.
+- Panel de administración: el texto de ingresos lo menciona.
+
 ## 2026-12-26 — Contacto directo a Instagram y freno automático a los rebotes
 
 - En el pie de página, tocar **Contacto** lleva directo a la cuenta de Instagram @runner360.ar.
